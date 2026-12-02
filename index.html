@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Interactivo de Parasitología Médica — Guía de Estudio y Presentación</title>
+  <meta name="description" content="Guía de estudio interactiva y presentación en diapositivas de 17 agentes parasitarios con esquemas anatómicos, micrografías reales del CDC DPDx, glosario emergente, referencias bibliográficas y video explicativo en Hyperframes." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111827'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%23CCFBF1'%3EPM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-mode="slides">
+
+  <!-- Barra superior fija -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button type="button" class="brand-btn" id="btn-home" title="Ir a la portada">
+        <span class="brand-mark" aria-hidden="true">PM</span>
+        <span class="brand-text">
+          <strong>Atlas de Parasitología</strong>
+          <small>17 Agentes · CDC DPDx</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <div class="mode-switch" role="tablist" aria-label="Modo de visualización">
+        <button type="button" class="mode-btn active" id="mode-slides" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          Diapositivas
+        </button>
+        <button type="button" class="mode-btn" id="mode-guide" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Guía Completa
+        </button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="nav-pill-btn video-shortcut" id="btn-jump-video" title="Ir al video explicativo">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        Video Resumen
+      </button>
+      <button type="button" class="nav-pill-btn" id="btn-open-drawer" title="Abrir índice de parásitos">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        Índice
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de progreso de diapositivas -->
+  <div class="progress-rail" id="progress-rail" aria-hidden="true">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Contenedor principal: Modo Diapositivas -->
+  <main id="slides-viewport" class="slides-viewport" aria-live="polite">
+    <div id="slide-stage" class="slide-stage"></div>
+  </main>
+
+  <!-- Dock inferior de control en Modo Diapositivas -->
+  <nav class="slide-dock" id="slide-dock" aria-label="Navegación de diapositivas">
+    <button type="button" class="dock-btn" id="btn-prev" aria-label="Diapositiva anterior">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>Anterior</span>
+    </button>
+
+    <button type="button" class="dock-counter" id="dock-counter" title="Abrir índice rápido">
+      <span id="slide-num">01</span>
+      <span class="dock-sep">/</span>
+      <span id="slide-total">21</span>
+      <span class="dock-label" id="slide-label">Portada</span>
+    </button>
+
+    <button type="button" class="dock-btn dock-btn-primary" id="btn-next" aria-label="Siguiente diapositiva">
+      <span>Siguiente</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <button type="button" class="dock-icon-btn" id="btn-fullscreen" title="Pantalla completa (F)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+  </nav>
+
+  <!-- Contenedor principal: Modo Guía Completa (Lectura / Estudio) -->
+  <section id="guide-viewport" class="guide-viewport hidden" aria-label="Guía completa de estudio">
+    <div class="guide-shell">
+      <div class="guide-toolbar">
+        <div class="guide-filters" id="guide-filters">
+          <button type="button" class="filter-chip active" data-group="all">Todos (17)</button>
+          <button type="button" class="filter-chip chip-protozoario" data-group="protozoario">Protozoarios (11)</button>
+          <button type="button" class="filter-chip chip-nematodo" data-group="nematodo">Nematodos (2)</button>
+          <button type="button" class="filter-chip chip-cestodo" data-group="cestodo">Cestodos (2)</button>
+          <button type="button" class="filter-chip chip-trematodo" data-group="trematodo">Trematodos (2)</button>
+        </div>
+        <div class="guide-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="guide-search" placeholder="Buscar parásito, estructura o estadio..." aria-label="Buscar parásito" />
+        </div>
+      </div>
+      <div id="guide-content" class="guide-content"></div>
+    </div>
+  </section>
+
+  <!-- Drawer lateral de navegación rápida -->
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+  <aside class="nav-drawer hidden" id="nav-drawer" aria-label="Índice de secciones">
+    <div class="drawer-head">
+      <div>
+        <h2>Índice del Atlas</h2>
+        <p>Haz clic para saltar a cualquier sección</p>
+      </div>
+      <button type="button" class="close-btn" id="btn-close-drawer" aria-label="Cerrar índice">&times;</button>
+    </div>
+    <div class="drawer-list" id="drawer-list"></div>
+  </aside>
+
+  <!-- Popup flotante inteligente para Glosario y Referencias (Hover + Click) -->
+  <div class="popover hidden" id="smart-popover" role="tooltip" aria-live="polite">
+    <div class="popover-head">
+      <span class="popover-badge" id="popover-badge">Término</span>
+      <button type="button" class="popover-close" id="popover-close" aria-label="Cerrar">&times;</button>
+    </div>
+    <h4 class="popover-title" id="popover-title"></h4>
+    <p class="popover-body" id="popover-body"></p>
+    <div class="popover-footer" id="popover-footer"></div>
+  </div>
+
+  <!-- Lightbox para ampliar micrografías reales del CDC -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Micrografía ampliada del CDC">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <strong id="lightbox-title">Micrografía CDC DPDx</strong>
+        <button type="button" class="close-btn" id="lightbox-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-foot">
+        <p id="lightbox-caption"></p>
+        <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" class="cdc-source-link">Ver ficha oficial en CDC DPDx &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/references.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/schematics.js"></script>
+  <script src="js/parasites.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
